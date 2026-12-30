@@ -6,17 +6,17 @@ Give a coding agent an empty directory and a passing first test. One command cre
 
 ## Create your first API
 
-With Git, npm, and Node.js 22.13+ (22.x) or 24+:
+Use npm with Node.js 22.13+ (22.x) or 24+.
 
 ```sh
-npx --yes github:shahafc13/create-node-ts-app#52d74a5f7c54ba77250c77e547ea348088871161 inventory-api -t node-fastify
+npx --yes @shahafc13/create-node-ts-app@2.0.0 inventory-api -t node-fastify
 cd inventory-api
 npm install
 npm run check
 npm start
 ```
 
-Open `http://localhost:3000/health` to get `{"status":"ok"}`. The command pins the GitHub revision with unattended generation. The npm package `@shahafc13/create-node-ts-app@1.1.1` provides the earlier interactive wizard.
+Open `http://localhost:3000/health` to get `{"status":"ok"}`.
 
 ![A recorded Fastify scaffold previews 13 files, creates the API, passes its route test, and returns a healthy HTTP response. Output is abridged.](docs/starter-demo.gif)
 
@@ -46,12 +46,12 @@ Each starter includes strict TypeScript, ESM, ESLint, Prettier, a Dockerfile, an
 
 ## Agent workflow
 
-Run these from the generator checkout (or invoke the installed `create-node-ts-app` binary):
+Run these commands from the directory that will contain the new project.
 
 ```sh
-node bin/create-node-ts-app.js --list --json
-node bin/create-node-ts-app.js inventory-api -t node-fastify --dry-run --json
-node bin/create-node-ts-app.js inventory-api -t node-fastify --json
+npx --yes @shahafc13/create-node-ts-app@2.0.0 --list --json
+npx --yes @shahafc13/create-node-ts-app@2.0.0 inventory-api -t node-fastify --dry-run --json
+npx --yes @shahafc13/create-node-ts-app@2.0.0 inventory-api -t node-fastify --json
 ```
 
 The directory argument disables prompts. Its parent must exist and its final component becomes the package name. Use `.` to scaffold inside the current directory when it is empty or contains only `.git`. Other existing destinations return an error. Use a fresh path for the three-command example above.
@@ -63,8 +63,6 @@ The directory argument disables prompts. Its parent must exist and its final com
 | Failure | Nonzero exit code, `status: "error"`, and `error.code` (`INVALID_ARGUMENT`, `DESTINATION_EXISTS`, or `CREATE_FAILED`) with a message |
 
 With `--json`, stdout contains one JSON object with `schemaVersion: 1`. An agent can inspect the exit code, parse stdout, and change directories only after receiving `created`. Pin a generator version in repeatable workflows and commit the generated project's lockfile after its first install.
-
-
 
 ## Work on the generator
 
