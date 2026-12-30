@@ -1,28 +1,38 @@
 # create-node-ts-app
 
-Start a TypeScript app, HTTP API, or CLI with a command an agent can run unattended. Preview every file before writing, generate the project, then run one check that lints, compiles, and exercises real application behavior.
+Give a coding agent an empty directory and a passing first test. One command creates a strict TypeScript app, Fastify API, or CLI. The agent can preview the files, read the generated `AGENTS.md`, and run `npm run check` before it starts changing code.
 
-## Try a Fastify API
+[Open the editable Fastify demo](https://stackblitz.com/github/shahafc13/create-node-ts-app/tree/demo-fastify?file=src%2Fapp.ts) · [Read its source and tests](https://github.com/shahafc13/create-node-ts-app/tree/demo-fastify) · [Install the agent skill](#use-it-with-your-agent)
 
-From a checkout of this version, with Node.js 22.13+ (22.x) or 24+ and npm installed:
+## Create your first API
+
+With Git, npm, and Node.js 22.13+ (22.x) or 24+:
 
 ```sh
-npm ci
-node bin/create-node-ts-app.js inventory-api --template node-fastify
+npx --yes github:shahafc13/create-node-ts-app#52d74a5f7c54ba77250c77e547ea348088871161 inventory-api -t node-fastify
 cd inventory-api
 npm install
 npm run check
 npm start
 ```
 
-Open a second terminal and check the running service:
+Open `http://localhost:3000/health` to get `{"status":"ok"}`. The command pins the GitHub revision with unattended generation. The npm package `@shahafc13/create-node-ts-app@1.1.1` provides the earlier interactive wizard.
+
+![A recorded Fastify scaffold previews 13 files, creates the API, passes its route test, and returns a healthy HTTP response. Output is abridged.](docs/starter-demo.gif)
+
+## Use it with your agent
+
+Install the project skill in the workspace where you use your coding agent:
 
 ```sh
-curl http://127.0.0.1:3000/health
-# {"status":"ok"}
+npx skills add shahafc13/create-node-ts-app --skill start-node-project
 ```
 
-The published package is `@shahafc13/create-node-ts-app`. Run `npx @shahafc13/create-node-ts-app` for the interactive wizard. The flags below require a release that includes this workflow. Use the checkout command above to try them before publication.
+Try this as a first task:
+
+> Create a Fastify TypeScript API in a new directory called timezone-api. Add GET /time?zone=Europe/London, use UTC when the zone is omitted, and return HTTP 400 for an unknown zone. Write a test with a fixed clock, then run the project's checks.
+
+[Explore a working answer](https://github.com/shahafc13/create-node-ts-app/tree/demo-fastify) or try a different zone in the browser demo.
 
 ## Pick a starting point
 
@@ -54,7 +64,7 @@ The directory argument disables prompts. Its parent must exist and its final com
 
 With `--json`, stdout contains one JSON object with `schemaVersion: 1`. An agent can inspect the exit code, parse stdout, and change directories only after receiving `created`. Pin a generator version in repeatable workflows and commit the generated project's lockfile after its first install.
 
-Agents that load repository skills can use the included [start-node-project skill](skills/start-node-project/SKILL.md).
+
 
 ## Work on the generator
 
