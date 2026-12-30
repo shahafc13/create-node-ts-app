@@ -1,6 +1,6 @@
 {
   "name": "@shahafc13/create-node-ts-app",
-  "version": "1.1.1",
+  "version": "2.0.0",
   "description": "Scaffold tested Node.js + TypeScript apps, CLIs, and Fastify APIs from a terminal or coding agent.",
   "main": "dist/index.js",
   "bin": {
