@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { test } from '__TEST_RUNNER__';
+import { test } from 'node:test';
 import { buildApp } from '../dist/app.js';
 
 test('GET /health reports readiness', async () => {

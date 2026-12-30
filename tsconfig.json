@@ -3,11 +3,14 @@
     "target": "ES2022",
     "module": "NodeNext",
     "strict": true,
+    "noUncheckedIndexedAccess": true,
     "noEmitOnError": true,
-    "outDir": "dist",
+    "verbatimModuleSyntax": true,
     "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true,
     "types": ["node"],
     "skipLibCheck": true
   },
-  "include": ["src/*.ts"]
+  "include": ["src/**/*.ts"]
 }

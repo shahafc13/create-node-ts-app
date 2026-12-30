@@ -1,79 +1,35 @@
 {
-  "name": "@shahafc13/create-node-ts-app",
-  "version": "1.1.1",
-  "description": "Scaffold tested Node.js + TypeScript apps, CLIs, and Fastify APIs from a terminal or coding agent.",
-  "main": "dist/index.js",
-  "bin": {
-    "create-node-ts-app": "bin/create-node-ts-app.js"
-  },
+  "name": "timezone-api",
+  "version": "0.1.0",
+  "private": true,
   "type": "module",
+  "main": "dist/index.js",
   "engines": {
-    "node": ">=22.x"
+    "node": "^22.13.0 || >=24"
   },
   "scripts": {
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "npm run build && node --test test/cli.test.mjs",
-    "lint": "npm run lint-code",
-    "lint:fix": "npm run lint-code -- --fix",
-    "lint-code": "eslint .",
-    "prepare": "husky && npm run build",
-    "release": "standard-version",
-    "release:patch": "standard-version --release-as patch",
-    "release:minor": "standard-version --release-as minor",
-    "release:major": "standard-version --release-as major",
-    "prepublishOnly": "npm run build",
-    "test:starter": "node test/packed-starter.mjs"
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write src test",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "check": "npm run lint && npm test"
   },
-  "files": [
-    "dist/index.js",
-    "dist/scaffold.js",
-    "bin",
-    "src/templates",
-    "README.md",
-    "CHANGELOG.md",
-    "LICENSE"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/shahafc13/create-node-ts-app.git"
-  },
-  "keywords": [
-    "cli",
-    "node",
-    "nodejs",
-    "typescript",
-    "generator",
-    "boilerplate",
-    "scaffolding",
-    "fastify",
-    "coding-agents",
-    "project-generator",
-    "node-test"
-  ],
-  "author": "Shahaf Cohen <shahafcon@gmail.com> (https://github.com/shahafc13)",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/shahafc13/create-node-ts-app/issues"
-  },
-  "homepage": "https://github.com/shahafc13/create-node-ts-app#readme",
   "devDependencies": {
-    "@eslint/js": "^9.34.0",
-    "@types/node": "^24.3.0",
-    "eslint": "9.34.0",
-    "eslint-config-prettier": "10.1.8",
-    "eslint-plugin-prettier": "5.5.4",
+    "@eslint/js": "^10.0.0",
+    "@types/node": "^22.14.0",
+    "eslint": "^10.0.0",
     "globals": "^16.3.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.1.5",
-    "prettier": "3.6.2",
-    "standard-version": "^9.5.0",
+    "prettier": "^3.6.2",
     "tsx": "^4.20.5",
-    "typescript": "^5.9.2",
-    "typescript-eslint": "^8.41.0"
+    "typescript": "~5.9.2",
+    "typescript-eslint": "^8.60.0"
   },
   "dependencies": {
-    "@clack/prompts": "^0.11.0"
+    "fastify": "^5.6.0"
   }
 }
