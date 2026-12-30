@@ -1,7 +1,7 @@
 import { configDotenv } from 'dotenv';
 import { z } from 'zod';
 
-configDotenv();
+configDotenv({ quiet: true });
 
 const envSchema = z.object({
   // Application configuration
